@@ -1,0 +1,35 @@
+# Generated from Personal-Direct.json by scripts/singbox_to_arrs.py
+name = Personal-Direct
+routing = 1
+
+0, 101.32.104.4/32
+0, 101.32.104.41/32
+0, 101.32.104.56/32
+0, 101.32.118.25/32
+0, 101.32.133.16/32
+0, 101.32.133.209/32
+0, 101.32.133.53/32
+0, 129.226.107.244/32
+0, 129.226.3.47/32
+0, 162.62.163.63/32
+2, dl.wechat.com
+2, sgfindershort.wechat.com
+2, sgilinkshort.wechat.com
+2, sglong.wechat.com
+2, sgminorshort.wechat.com
+2, sgquic.wechat.com
+2, sgshort.wechat.com
+2, tencentmap.wechat.com.com
+2, qlogo.cn
+2, qpic.cn
+2, servicewechat.com
+2, tenpay.com
+2, wechat.com
+2, wechatlegal.net
+2, wechatpay.com
+2, weixin.com
+2, weixin.qq.com
+2, weixinbridge.com
+2, weixinsxy.com
+2, wxapp.tc.qq.com
+2, lfree.org

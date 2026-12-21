@@ -5,3 +5,7 @@ sing-box-*/
 
 # 忽略下载的 JSON 规则集文件
 *.json
+
+# 忽略 Python 缓存文件
+__pycache__/
+*.pyc

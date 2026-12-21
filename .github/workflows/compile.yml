@@ -1,4 +1,4 @@
-name: Build Sing-box Rule-set and Commit
+name: Build Sing-box and Anywhere Rule-set and Commit
 
 on:
   workflow_dispatch:
@@ -29,6 +29,16 @@ jobs:
         run: |
           curl -Lo AWAvenue-Ads-Rule-Singbox.json https://github.com/TG-Twilight/AWAvenue-Ads-Rule/raw/refs/heads/main/Filters/AWAvenue-Ads-Rule-Singbox.json
           curl -Lo Personal-Direct.json https://github.com/Maritnbk/Singbox-Rules/raw/refs/heads/main/Personal-Direct.json
+
+      - name: Convert to Anywhere ARRS
+        run: |
+          mkdir -p rule
+          python3 scripts/singbox_to_arrs.py AWAvenue-Ads-Rule-Singbox.json \
+            rule/AWAvenue-Ads-Rule-Anywhere.arrs \
+            --name "AWAvenue-Ads-Rule" --routing reject
+          python3 scripts/singbox_to_arrs.py Personal-Direct.json \
+            rule/Personal-Direct-Anywhere.arrs \
+            --name "Personal-Direct" --routing direct
       
       - name: Compile to SRS
         run: |
@@ -49,7 +59,7 @@ jobs:
         run: |
           if [ -n "$(git status --porcelain rule/)" ]; then
             git add rule/
-            git commit -m "feat: Auto-build and update Sing-box rule-sets"
+            git commit -m "feat: Auto-build and update Sing-box and Anywhere rule-sets"
             git push
           else
             echo "No changes to commit. Skipping push."
